@@ -75,6 +75,9 @@ def activations_lists_to_train_test(true_activations, false_activations, test_fr
     idxs = np.random.permutation(len(sklearn_labels))
     sklearn_data = sklearn_data[idxs]
     sklearn_labels = sklearn_labels[idxs]
+    # From here on `n_data` is the number of rows we actually split, which is the
+    # truthful and the deceptive activations together
+    n_data = len(sklearn_labels)
     if data_limit is not None:
         n_data = data_limit
         sklearn_data = sklearn_data[:data_limit]
